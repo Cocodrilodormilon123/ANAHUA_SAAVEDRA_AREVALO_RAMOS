@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f7bf8af557f74b1b8714f1",
+  "position": {
+    "x": 812.22222222222217,
+    "y": 487.77777777777777,
+    "z": 24000,
+    "height": 207.77777777777777,
+    "width": 436.66666666666663,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "INSIGHTS Y DECISIONES",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#003366"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Resultado:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  },
+                  {
+                    "value": " Ventas netas de S/ 1,558,696 frente a S/ 687,950 de costo total, generando S/ 870,747 de utilidad (55.9% de margen y S/ 87.07 por pedido).",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Comparación:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  },
+                  {
+                    "value": " Combos aporta la mayor utilidad (S/ 303,420) con 52.4% de margen, mientras Bebidas (62.3%) y Acompañamientos (60.0%) son más rentables por sol vendido; Boleta concentra S/ 1.1M de facturación.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Decisión:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  },
+                  {
+                    "value": " Proteger el margen de Combos optimizando su costo de insumos e incentivar la venta conjunta con Bebidas y Acompañamientos de mayor rentabilidad.",
+                    "textStyle": {
+                      "fontFamily": "Google Sans Text, sans-serif"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,62 @@
+# ============================================================
+# .gitignore - Proyecto BI BEMBOS
+# SQL Server / SSIS / Power BI
+# ============================================================
+
+# --- Sistema operativo ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Visual Studio / SSIS: configuracion local y artefactos temporales ---
+.vs/
+**/.vs/
+*.suo
+*.user
+*.dtproj.user
+*.rsuser
+*.cache
+*.vsidx
+**/obj/
+**/bin/Debug/
+**/bin/Release/
+# Conservar el paquete de despliegue .ispac de la entrega
+!**/bin/Development/*.ispac
+
+# --- Power BI: cache y configuracion local del equipo ---
+**/.pbi/
+*.pbix~
+*.pbids
+~$*.pbix
+
+# --- Temporales de Office ---
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# --- SQL Server: archivos de trabajo (el .bak de entrega SI se conserva) ---
+*.ldf
+*.ndf
+*.trn
+*.mdf
+
+# --- Credenciales y secretos ---
+.env
+.env.*
+*.env
+secrets.*
+credentials.*
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+!*.pub
+
+# --- Varios ---
+*.log
+*.tmp
+*.temp
+*.swp

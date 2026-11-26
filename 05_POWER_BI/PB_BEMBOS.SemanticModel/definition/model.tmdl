@@ -1,0 +1,33 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DIM_TIEMPO","DIM_TURNO","DIM_LOCAL","DIM_PRODUCTO","DIM_CLIENTE","DIM_EMPLEADO","DIM_PROMOCION","DIM_TIPO_COMPROBANTE","HECHO_PEDIDO","_Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_TIEMPO
+ref table DIM_TURNO
+ref table DIM_LOCAL
+ref table DIM_PRODUCTO
+ref table DIM_CLIENTE
+ref table DIM_EMPLEADO
+ref table DIM_PROMOCION
+ref table DIM_TIPO_COMPROBANTE
+ref table HECHO_PEDIDO
+ref table _Medidas
+ref table DateTableTemplate_78eb9f26-48bf-46bb-ad9b-4cbff9fab83a
+ref table LocalDateTable_ae833a19-61be-44db-9bc8-aa79add641ee
+ref table LocalDateTable_6c3def53-2015-45ac-bf05-ab3726698a17
+ref table LocalDateTable_377b88c6-1dc8-4123-a693-5fe402b18fa1
+ref table LocalDateTable_de5df41a-07fd-4174-8e10-f4f73c1ed67e
+
+ref cultureInfo es-PE
+

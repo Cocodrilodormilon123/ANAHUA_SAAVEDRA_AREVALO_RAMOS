@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PB_BEMBOS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f589fee2-5251-4d6b-aa74-17c8c192b501"
+  }
+}

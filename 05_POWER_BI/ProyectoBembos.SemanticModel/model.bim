@@ -1,0 +1,816 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "es-PE",
+    "sourceQueryCulture": "es-PE",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "DIM_TIEMPO",
+        "columns": [
+          {
+            "name": "TIEMPO_PK",
+            "dataType": "int64",
+            "sourceColumn": "TIEMPO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "FECHA",
+            "dataType": "dateTime",
+            "sourceColumn": "FECHA",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "ANIO",
+            "dataType": "int64",
+            "sourceColumn": "ANIO",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MES",
+            "dataType": "int64",
+            "sourceColumn": "MES",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NOMBRE_MES",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE_MES",
+            "summarizeBy": "none",
+            "sortByColumn": "MES"
+          },
+          {
+            "name": "TRIMESTRE",
+            "dataType": "int64",
+            "sourceColumn": "TRIMESTRE",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_TIEMPOImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_TIEMPO\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "DIM_TURNO",
+        "columns": [
+          {
+            "name": "TURNO_PK",
+            "dataType": "int64",
+            "sourceColumn": "TURNO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "TURNO",
+            "dataType": "string",
+            "sourceColumn": "TURNO",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_TURNOImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_TURNO\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_LOCAL",
+        "columns": [
+          {
+            "name": "LOCAL_PK",
+            "dataType": "int64",
+            "sourceColumn": "LOCAL_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ZONA",
+            "dataType": "string",
+            "sourceColumn": "ZONA",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DISTRITO",
+            "dataType": "string",
+            "sourceColumn": "DISTRITO",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_LOCALImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_LOCAL\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_PRODUCTO",
+        "columns": [
+          {
+            "name": "PRODUCTO_PK",
+            "dataType": "int64",
+            "sourceColumn": "PRODUCTO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CATEGORIA",
+            "dataType": "string",
+            "sourceColumn": "CATEGORIA",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SUBCATEGORIA",
+            "dataType": "string",
+            "sourceColumn": "SUBCATEGORIA",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_PRODUCTOImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_PRODUCTO\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_CLIENTE",
+        "columns": [
+          {
+            "name": "CLIENTE_PK",
+            "dataType": "int64",
+            "sourceColumn": "CLIENTE_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_CLIENTEImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_CLIENTE\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_EMPLEADO",
+        "columns": [
+          {
+            "name": "EMPLEADO_PK",
+            "dataType": "int64",
+            "sourceColumn": "EMPLEADO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CARGO",
+            "dataType": "string",
+            "sourceColumn": "CARGO",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "META_VENTAS",
+            "dataType": "double",
+            "sourceColumn": "META_VENTAS",
+            "summarizeBy": "none",
+            "formatString": "S/ #,##0.00"
+          },
+          {
+            "name": "COMISION_PCT",
+            "dataType": "double",
+            "sourceColumn": "COMISION_PCT",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_EMPLEADOImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_EMPLEADO\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_PROMOCION",
+        "columns": [
+          {
+            "name": "PROMOCION_PK",
+            "dataType": "int64",
+            "sourceColumn": "PROMOCION_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_PROMOCIONImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_PROMOCION\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_TIPO_COMPROBANTE",
+        "columns": [
+          {
+            "name": "TIPO_COMPROBANTE_PK",
+            "dataType": "int64",
+            "sourceColumn": "TIPO_COMPROBANTE_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NOMBRE",
+            "dataType": "string",
+            "sourceColumn": "NOMBRE",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_TIPO_COMPROBANTEImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"DIM_TIPO_COMPROBANTE\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "HECHO_PEDIDO",
+        "columns": [
+          {
+            "name": "HECHO_PEDIDO_PK",
+            "dataType": "int64",
+            "sourceColumn": "HECHO_PEDIDO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "TIEMPO_PK",
+            "dataType": "int64",
+            "sourceColumn": "TIEMPO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "TURNO_PK",
+            "dataType": "int64",
+            "sourceColumn": "TURNO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "LOCAL_PK",
+            "dataType": "int64",
+            "sourceColumn": "LOCAL_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PRODUCTO_PK",
+            "dataType": "int64",
+            "sourceColumn": "PRODUCTO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CLIENTE_PK",
+            "dataType": "int64",
+            "sourceColumn": "CLIENTE_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "EMPLEADO_PK",
+            "dataType": "int64",
+            "sourceColumn": "EMPLEADO_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "PROMOCION_PK",
+            "dataType": "int64",
+            "sourceColumn": "PROMOCION_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "TIPO_COMPROBANTE_PK",
+            "dataType": "int64",
+            "sourceColumn": "TIPO_COMPROBANTE_PK",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ID_PEDIDO",
+            "dataType": "int64",
+            "sourceColumn": "ID_PEDIDO",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CANTIDAD_VENDIDA",
+            "dataType": "double",
+            "sourceColumn": "CANTIDAD_VENDIDA",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "INGRESO_NETO",
+            "dataType": "double",
+            "sourceColumn": "INGRESO_NETO",
+            "summarizeBy": "none",
+            "formatString": "S/ #,##0.00"
+          },
+          {
+            "name": "COSTO",
+            "dataType": "double",
+            "sourceColumn": "COSTO",
+            "summarizeBy": "none",
+            "formatString": "S/ #,##0.00"
+          },
+          {
+            "name": "UTILIDAD",
+            "dataType": "double",
+            "sourceColumn": "UTILIDAD",
+            "summarizeBy": "none",
+            "formatString": "S/ #,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "HECHO_PEDIDOImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Origen = Sql.Database(\"DESKTOP-C04TDN5\\SQLEXPRESS01\", \"BEMBOS_DMART\"),\n    Datos = Origen{[Schema=\"dbo\",Item=\"HECHO_PEDIDO\"]}[Data]\nin\n    Datos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Medidas",
+        "columns": [
+          {
+            "name": "Auxiliar",
+            "dataType": "int64",
+            "sourceColumn": "Auxiliar",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas Netas",
+            "expression": "SUM ( HECHO_PEDIDO[INGRESO_NETO] )",
+            "displayFolder": "01Basicos",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Total Pedidos",
+            "expression": "DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] )",
+            "displayFolder": "01Basicos",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ticket Promedio",
+            "expression": "DIVIDE ( [Ventas Netas], [Total Pedidos] )",
+            "displayFolder": "01Basicos",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "Total Unidades",
+            "expression": "SUM ( HECHO_PEDIDO[CANTIDAD_VENDIDA] )",
+            "displayFolder": "01Basicos",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Total Líneas de Pedido",
+            "expression": "COUNTROWS ( HECHO_PEDIDO )",
+            "displayFolder": "01Basicos",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Unidades por Pedido",
+            "expression": "DIVIDE ( [Total Unidades], [Total Pedidos] )",
+            "displayFolder": "01Basicos",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Ingreso Promedio por Unidad",
+            "expression": "DIVIDE ( [Ventas Netas], [Total Unidades] )",
+            "displayFolder": "01Basicos",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "Ventas por Local",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Participación % por Local",
+            "expression": "DIVIDE ( [Ventas Netas], CALCULATE ( [Ventas Netas], REMOVEFILTERS ( DIM_LOCAL ) ) )",
+            "displayFolder": "02Comercial",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Pedidos por Local",
+            "expression": "[Total Pedidos]",
+            "displayFolder": "02Comercial",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ticket Promedio por Local",
+            "expression": "[Ticket Promedio]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "Ventas por Producto",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Unidades por Producto",
+            "expression": "[Total Unidades]",
+            "displayFolder": "02Comercial",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ventas por Turno",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Ticket Promedio por Turno",
+            "expression": "[Ticket Promedio]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "Ventas por Empleado",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "02Comercial",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Clientes Únicos",
+            "expression": "DISTINCTCOUNT ( HECHO_PEDIDO[CLIENTE_PK] )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Pedidos con Promoción",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] ), KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "% Con Promocion",
+            "expression": "DIVIDE ( [Pedidos con Promoción], [Total Pedidos] )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Pedidos sin Promoción",
+            "expression": "[Total Pedidos] - [Pedidos con Promoción]",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Frecuencia de Compra / Tickets por Cliente",
+            "expression": "DIVIDE ( [Total Pedidos], [Clientes Únicos] )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Ventas por Cliente",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Ventas con Promoción",
+            "expression": "CALCULATE ( [Ventas Netas], KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Participación Ventas con Promoción %",
+            "expression": "DIVIDE ( [Ventas con Promoción], [Ventas Netas] )",
+            "displayFolder": "03ClientesYMarketing",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Total Empleados Activos",
+            "expression": "DISTINCTCOUNT ( HECHO_PEDIDO[EMPLEADO_PK] )",
+            "displayFolder": "04Operaciones",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Meta de Ventas",
+            "expression": "SUMX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[META_VENTAS] ) ) )",
+            "displayFolder": "04Operaciones",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "% Cumplimiento de Meta",
+            "expression": "DIVIDE ( [Ventas Netas], [Meta de Ventas] )",
+            "displayFolder": "04Operaciones",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "% Comisión Promedio",
+            "expression": "AVERAGEX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[COMISION_PCT] ) ) )",
+            "displayFolder": "04Operaciones",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Pedidos por Turno",
+            "expression": "[Total Pedidos]",
+            "displayFolder": "04Operaciones",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Pedidos por Empleado",
+            "expression": "[Total Pedidos]",
+            "displayFolder": "04Operaciones",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Pedidos por Empleado Activo",
+            "expression": "DIVIDE ( [Total Pedidos], [Total Empleados Activos] )",
+            "displayFolder": "04Operaciones",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "Participación % Pedidos por Turno",
+            "expression": "DIVIDE ( [Total Pedidos], CALCULATE ( [Total Pedidos], REMOVEFILTERS ( DIM_TURNO ) ) )",
+            "displayFolder": "04Operaciones",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Costo Total",
+            "expression": "SUMX ( HECHO_PEDIDO, HECHO_PEDIDO[CANTIDAD_VENDIDA] * HECHO_PEDIDO[COSTO] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Utilidad Total",
+            "expression": "SUM ( HECHO_PEDIDO[UTILIDAD] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "% Margen Bruto",
+            "expression": "DIVIDE ( [Utilidad Total], [Ventas Netas] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Costo Promedio por Pedido",
+            "expression": "DIVIDE ( [Costo Total], [Total Pedidos] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "Utilidad Promedio por Pedido",
+            "expression": "DIVIDE ( [Utilidad Total], [Total Pedidos] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0.00"
+          },
+          {
+            "name": "% Costo sobre Ventas",
+            "expression": "DIVIDE ( [Costo Total], [Ventas Netas] )",
+            "displayFolder": "05Finanzas",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Pedidos por Tipo de Comprobante",
+            "expression": "[Total Pedidos]",
+            "displayFolder": "05Finanzas",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Ventas por Tipo de Comprobante",
+            "expression": "[Ventas Netas]",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Diferencia Conciliación de Utilidad",
+            "expression": "[Ventas Netas] - [Costo Total] - [Utilidad Total]",
+            "displayFolder": "05Finanzas",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Ventas Año Anterior / LY",
+            "expression": "CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Variación Absoluta YoY",
+            "expression": "IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), [Ventas Netas] - [Ventas Año Anterior / LY] )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Variación % YoY",
+            "expression": "IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), DIVIDE ( [Variación Absoluta YoY], [Ventas Año Anterior / LY] ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ventas Mes Anterior / LM",
+            "expression": "CALCULATE ( [Ventas Netas], DATEADD ( DIM_TIEMPO[FECHA], -1, MONTH ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Variación Absoluta MoM",
+            "expression": "IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), [Ventas Netas] - [Ventas Mes Anterior / LM] )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Variación % MoM",
+            "expression": "IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), DIVIDE ( [Variación Absoluta MoM], [Ventas Mes Anterior / LM] ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ventas YTD",
+            "expression": "TOTALYTD ( [Ventas Netas], DIM_TIEMPO[FECHA] )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Utilidad Año Anterior",
+            "expression": "CALCULATE ( [Utilidad Total], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "\"S/ \"#,##0"
+          },
+          {
+            "name": "Variación % Utilidad YoY",
+            "expression": "IF ( ISBLANK ( [Utilidad Año Anterior] ), BLANK (), DIVIDE ( [Utilidad Total] - [Utilidad Año Anterior], [Utilidad Año Anterior] ) )",
+            "displayFolder": "07InteligenciaDeTiempo",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "MedidasImport",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Fuente = #table(type table [Auxiliar=Int64.Type], {{1}}) in Fuente"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "RelacionTIEMPO",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "TIEMPO_PK",
+        "toTable": "DIM_TIEMPO",
+        "toColumn": "TIEMPO_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionTURNO",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "TURNO_PK",
+        "toTable": "DIM_TURNO",
+        "toColumn": "TURNO_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionLOCAL",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "LOCAL_PK",
+        "toTable": "DIM_LOCAL",
+        "toColumn": "LOCAL_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionPRODUCTO",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "PRODUCTO_PK",
+        "toTable": "DIM_PRODUCTO",
+        "toColumn": "PRODUCTO_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionCLIENTE",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "CLIENTE_PK",
+        "toTable": "DIM_CLIENTE",
+        "toColumn": "CLIENTE_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionEMPLEADO",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "EMPLEADO_PK",
+        "toTable": "DIM_EMPLEADO",
+        "toColumn": "EMPLEADO_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionPROMOCION",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "PROMOCION_PK",
+        "toTable": "DIM_PROMOCION",
+        "toColumn": "PROMOCION_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "RelacionTIPO_COMPROBANTE",
+        "fromTable": "HECHO_PEDIDO",
+        "fromColumn": "TIPO_COMPROBANTE_PK",
+        "toTable": "DIM_TIPO_COMPROBANTE",
+        "toColumn": "TIPO_COMPROBANTE_PK",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ]
+  }
+}

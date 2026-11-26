@@ -1,0 +1,42 @@
+table DIM_TIPO_COMPROBANTE
+	lineageTag: 889d26b9-66d2-4a2f-b083-411eeb72a80e
+
+	column TIPO_COMPROBANTE_PK
+		dataType: int64
+		isHidden
+		lineageTag: 96d3fd1a-73f7-4e16-9354-8c9c747ea001
+		summarizeBy: none
+		sourceColumn: TIPO_COMPROBANTE_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 5aafa24a-adc2-429f-99b9-90d78e8c1339
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column ID_TIPO_COMPROBANTE
+		dataType: int64
+		formatString: 0
+		lineageTag: da715e60-b0c1-4e67-abdd-de0538f31ab7
+		summarizeBy: none
+		sourceColumn: ID_TIPO_COMPROBANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_SUNAT
+		dataType: string
+		lineageTag: 85683019-9155-4b34-b986-4b42f39de3dd
+		summarizeBy: none
+		sourceColumn: CODIGO_SUNAT
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_TIPO_COMPROBANTEImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_TIPO_COMPROBANTE"]}[Data]
+				in
+				    Datos
+

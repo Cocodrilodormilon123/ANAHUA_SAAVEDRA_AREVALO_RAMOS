@@ -1,0 +1,98 @@
+table DIM_TIEMPO
+	lineageTag: 8983c114-c319-4b6c-90e7-fae02223c2ae
+	dataCategory: Time
+
+	column TIEMPO_PK
+		dataType: int64
+		isHidden
+		lineageTag: e742eb2f-7748-42bb-8b00-c34a34337af4
+		summarizeBy: none
+		sourceColumn: TIEMPO_PK
+
+	column FECHA
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: c3fd50c9-2f9c-48f6-8966-9b838458e4ae
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ANIO
+		dataType: int64
+		lineageTag: e385d39e-7c94-497d-a8f4-d609c4816e75
+		summarizeBy: none
+		sourceColumn: ANIO
+
+	column MES
+		dataType: int64
+		lineageTag: e52e38e8-66c5-4d35-b352-a633e00bb51a
+		summarizeBy: none
+		sourceColumn: MES
+
+	column NOMBRE_MES
+		dataType: string
+		lineageTag: a9d3c1c8-ac13-4d8c-b4ca-cd793f7dab52
+		summarizeBy: none
+		sourceColumn: NOMBRE_MES
+		sortByColumn: MES
+
+	column TRIMESTRE
+		dataType: int64
+		lineageTag: a9330b8d-c23c-4672-a77c-bf7311391fc6
+		summarizeBy: none
+		sourceColumn: TRIMESTRE
+
+	column DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 18306ad7-b84d-4e79-95ff-f3730962d775
+		summarizeBy: none
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: f37701fe-83b6-4d83-8f53-3a2f06cacc35
+		summarizeBy: none
+		sourceColumn: SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_SEMANA
+		dataType: int64
+		formatString: 0
+		lineageTag: 6085b175-4e26-4e56-93f2-0eb7f49a4f59
+		summarizeBy: none
+		sourceColumn: DIA_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE_DIA
+		dataType: string
+		lineageTag: f4665d84-1bab-4049-b052-ca273df672d7
+		summarizeBy: none
+		sourceColumn: NOMBRE_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES_FIN_SEMANA
+		dataType: string
+		lineageTag: 9ecefdbc-6429-458d-beb9-5a7514100185
+		summarizeBy: none
+		sourceColumn: ES_FIN_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_TIEMPOImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_TIEMPO"]}[Data]
+				in
+				    Datos
+

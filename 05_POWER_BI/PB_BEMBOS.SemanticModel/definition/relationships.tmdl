@@ -1,0 +1,52 @@
+relationship RelacionTIEMPO
+	fromColumn: HECHO_PEDIDO.TIEMPO_PK
+	toColumn: DIM_TIEMPO.TIEMPO_PK
+
+relationship RelacionTURNO
+	fromColumn: HECHO_PEDIDO.TURNO_PK
+	toColumn: DIM_TURNO.TURNO_PK
+
+relationship RelacionLOCAL
+	fromColumn: HECHO_PEDIDO.LOCAL_PK
+	toColumn: DIM_LOCAL.LOCAL_PK
+
+relationship RelacionPRODUCTO
+	fromColumn: HECHO_PEDIDO.PRODUCTO_PK
+	toColumn: DIM_PRODUCTO.PRODUCTO_PK
+
+relationship RelacionCLIENTE
+	fromColumn: HECHO_PEDIDO.CLIENTE_PK
+	toColumn: DIM_CLIENTE.CLIENTE_PK
+
+relationship RelacionEMPLEADO
+	fromColumn: HECHO_PEDIDO.EMPLEADO_PK
+	toColumn: DIM_EMPLEADO.EMPLEADO_PK
+
+relationship RelacionPROMOCION
+	fromColumn: HECHO_PEDIDO.PROMOCION_PK
+	toColumn: DIM_PROMOCION.PROMOCION_PK
+
+relationship RelacionTIPO_COMPROBANTE
+	fromColumn: HECHO_PEDIDO.TIPO_COMPROBANTE_PK
+	toColumn: DIM_TIPO_COMPROBANTE.TIPO_COMPROBANTE_PK
+
+relationship 6d5783ab-af03-48f2-9e4c-fd64c1f202fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_LOCAL.FECHA_APERTURA
+	toColumn: LocalDateTable_ae833a19-61be-44db-9bc8-aa79add641ee.Date
+
+relationship 6885f22d-3af3-4442-9339-5592d0845772
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_EMPLEADO.FECHA_INGRESO
+	toColumn: LocalDateTable_6c3def53-2015-45ac-bf05-ab3726698a17.Date
+
+relationship ae04dd8a-c7e6-40cf-b6e4-4d4102f9ae64
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_PROMOCION.FECHA_INICIO
+	toColumn: LocalDateTable_377b88c6-1dc8-4123-a693-5fe402b18fa1.Date
+
+relationship 8708c89e-0f89-433c-a38a-713aa1a02079
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_PROMOCION.FECHA_FIN
+	toColumn: LocalDateTable_de5df41a-07fd-4174-8e10-f4f73c1ed67e.Date
+

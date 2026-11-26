@@ -1,0 +1,84 @@
+table DIM_PRODUCTO
+	lineageTag: 44b75800-8477-4f1c-94a1-b1f955e79b93
+
+	column PRODUCTO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 28507829-1670-4fa6-803c-829440430e1b
+		summarizeBy: none
+		sourceColumn: PRODUCTO_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 82583093-822c-417c-95cd-12f1cdcbd42e
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 02220c91-9df2-411d-87c3-b56ac8542baa
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+	column SUBCATEGORIA
+		dataType: string
+		lineageTag: f5212283-58b7-4f0c-8c9d-00ff488fb56b
+		summarizeBy: none
+		sourceColumn: SUBCATEGORIA
+
+	column ID_PRODUCTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 137f1956-0589-441b-aaad-db2785462dd3
+		summarizeBy: none
+		sourceColumn: ID_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PADRE
+		dataType: int64
+		formatString: 0
+		lineageTag: 9154b513-19e8-4a2f-acfc-72bc24ba1e81
+		summarizeBy: none
+		sourceColumn: ID_PADRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bfd8e6d-e459-478d-b2c5-25218de49ca1
+		summarizeBy: none
+		sourceColumn: NIVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRECIO
+		dataType: double
+		lineageTag: cbb607e5-da49-4c73-81f6-b3594754d0ef
+		summarizeBy: none
+		sourceColumn: PRECIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COSTO
+		dataType: double
+		lineageTag: 14a18e7c-1032-45d6-8f44-3c5759f3e562
+		summarizeBy: none
+		sourceColumn: COSTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DIM_PRODUCTOImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_PRODUCTO"]}[Data]
+				in
+				    Datos
+

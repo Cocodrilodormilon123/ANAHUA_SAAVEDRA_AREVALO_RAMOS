@@ -1,0 +1,139 @@
+table HECHO_PEDIDO
+	lineageTag: 5f6f53d1-3766-41e9-b8db-9e35a627ef06
+
+	column HECHO_PEDIDO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 19917982-cece-4b3d-b7d2-84da787fdbfe
+		summarizeBy: none
+		sourceColumn: HECHO_PEDIDO_PK
+
+	column TIEMPO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 85c49ac8-fcfc-41b3-839d-4761b4690e50
+		summarizeBy: none
+		sourceColumn: TIEMPO_PK
+
+	column TURNO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 323340f3-52ca-4224-b914-42af6cc8ce98
+		summarizeBy: none
+		sourceColumn: TURNO_PK
+
+	column LOCAL_PK
+		dataType: int64
+		isHidden
+		lineageTag: 4c2d5142-400d-4c4d-bc4e-28f8d8e7ca3d
+		summarizeBy: none
+		sourceColumn: LOCAL_PK
+
+	column PRODUCTO_PK
+		dataType: int64
+		isHidden
+		lineageTag: e859f435-c11a-473b-8d0d-46c5f3844117
+		summarizeBy: none
+		sourceColumn: PRODUCTO_PK
+
+	column CLIENTE_PK
+		dataType: int64
+		isHidden
+		lineageTag: 258395b9-f471-455b-8b06-f4a052dc1a99
+		summarizeBy: none
+		sourceColumn: CLIENTE_PK
+
+	column EMPLEADO_PK
+		dataType: int64
+		isHidden
+		lineageTag: f0d4e7a3-0626-47a1-b90e-29f3094ca39c
+		summarizeBy: none
+		sourceColumn: EMPLEADO_PK
+
+	column PROMOCION_PK
+		dataType: int64
+		isHidden
+		lineageTag: 2e19cadb-24e8-4cc3-9588-e662dc6c623c
+		summarizeBy: none
+		sourceColumn: PROMOCION_PK
+
+	column TIPO_COMPROBANTE_PK
+		dataType: int64
+		isHidden
+		lineageTag: e8ad227c-cd89-4824-ad05-f4907f8ee6e5
+		summarizeBy: none
+		sourceColumn: TIPO_COMPROBANTE_PK
+
+	column ID_PEDIDO
+		dataType: int64
+		isHidden
+		lineageTag: 05d1cda3-be1f-43be-a8cb-489c62fde342
+		summarizeBy: none
+		sourceColumn: ID_PEDIDO
+
+	column CANTIDAD_VENDIDA
+		dataType: double
+		lineageTag: 7c532c11-2abf-4cbd-b6d5-be31d11b0de6
+		summarizeBy: none
+		sourceColumn: CANTIDAD_VENDIDA
+
+	column INGRESO_NETO
+		dataType: double
+		formatString: S/ #,##0.00
+		lineageTag: 15e6406c-a748-4ab8-81ca-7cdc54b3d4f7
+		summarizeBy: none
+		sourceColumn: INGRESO_NETO
+
+	column COSTO
+		dataType: double
+		formatString: S/ #,##0.00
+		lineageTag: 2c3fa93a-f5f6-4ea1-9f2f-4782d1cf1773
+		summarizeBy: none
+		sourceColumn: COSTO
+
+	column UTILIDAD
+		dataType: double
+		formatString: S/ #,##0.00
+		lineageTag: d552648f-931d-4bfd-8755-15c3d5cddac9
+		summarizeBy: none
+		sourceColumn: UTILIDAD
+
+	column PRECIO_UNITARIO
+		dataType: double
+		lineageTag: 15ed361b-034f-4392-9617-d216ca86e7d7
+		summarizeBy: sum
+		sourceColumn: PRECIO_UNITARIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCUENTO_LINEA
+		dataType: double
+		lineageTag: 509aacae-4760-4e9d-a931-5106f20a94c5
+		summarizeBy: sum
+		sourceColumn: DESCUENTO_LINEA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUBTOTAL
+		dataType: double
+		lineageTag: e562b298-e715-4f52-a755-e8e1fd79240f
+		summarizeBy: sum
+		sourceColumn: SUBTOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition HECHO_PEDIDOImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="HECHO_PEDIDO"]}[Data]
+				in
+				    Datos
+

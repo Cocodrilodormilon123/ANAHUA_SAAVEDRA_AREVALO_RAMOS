@@ -1,0 +1,76 @@
+table DIM_PROMOCION
+	lineageTag: 1a6fb598-3319-4dde-9cbf-815a040f8322
+
+	column PROMOCION_PK
+		dataType: int64
+		isHidden
+		lineageTag: f6627f96-c90a-46fa-a8e0-1649705a685c
+		summarizeBy: none
+		sourceColumn: PROMOCION_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 36686e0e-0126-45a2-99ca-e812f10c430d
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column ID_PROMOCION
+		dataType: int64
+		formatString: 0
+		lineageTag: ecbd720e-6784-41f2-9d76-f053941efdba
+		summarizeBy: sum
+		sourceColumn: ID_PROMOCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCUENTO
+		dataType: double
+		lineageTag: 574f09a2-3033-49e3-9dca-f999e004a7a0
+		summarizeBy: sum
+		sourceColumn: DESCUENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FECHA_INICIO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b8e9fe99-3855-4f34-aada-93edc87a05ea
+		summarizeBy: none
+		sourceColumn: FECHA_INICIO
+
+		variation Variation
+			isDefault
+			relationship: ae04dd8a-c7e6-40cf-b6e4-4d4102f9ae64
+			defaultHierarchy: LocalDateTable_377b88c6-1dc8-4123-a693-5fe402b18fa1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FECHA_FIN
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e7d6ab0e-8b3d-4ea8-9fa8-6986fe12e4b5
+		summarizeBy: none
+		sourceColumn: FECHA_FIN
+
+		variation Variation
+			isDefault
+			relationship: 8708c89e-0f89-433c-a38a-713aa1a02079
+			defaultHierarchy: LocalDateTable_de5df41a-07fd-4174-8e10-f4f73c1ed67e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DIM_PROMOCIONImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_PROMOCION"]}[Data]
+				in
+				    Datos
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PB_BEMBOS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5997659e-1005-4e63-bde7-bd3e588a42bd"
+  }
+}

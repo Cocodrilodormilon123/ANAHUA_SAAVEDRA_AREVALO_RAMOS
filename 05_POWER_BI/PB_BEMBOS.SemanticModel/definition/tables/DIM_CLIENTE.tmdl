@@ -1,0 +1,67 @@
+table DIM_CLIENTE
+	lineageTag: d75898de-d752-44b3-a814-e4f1d73f9bfb
+
+	column CLIENTE_PK
+		dataType: int64
+		isHidden
+		lineageTag: feb386ea-603e-421e-8655-000cb9cb0941
+		summarizeBy: none
+		sourceColumn: CLIENTE_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: ba94dfc1-aea3-4baf-9548-6c005866146d
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column ID_CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: ee0c5223-162b-46e1-9c8d-86eadcab99e5
+		summarizeBy: none
+		sourceColumn: ID_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_DOCUMENTO
+		dataType: string
+		lineageTag: e9a34a2c-e294-42f2-91ce-d61dc437bfb4
+		summarizeBy: none
+		sourceColumn: NUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TELEFONO
+		dataType: string
+		lineageTag: e30ddbb1-daff-48cb-bc84-00b63db4acb7
+		summarizeBy: none
+		sourceColumn: TELEFONO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMAIL
+		dataType: string
+		lineageTag: c7e7bccc-4494-453c-9503-472bb487ae62
+		summarizeBy: none
+		sourceColumn: EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PUNTOS_ACUMULADOS
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ebeed4b-0d0a-4fe8-87d5-04a204ec50c6
+		summarizeBy: none
+		sourceColumn: PUNTOS_ACUMULADOS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CLIENTEImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_CLIENTE"]}[Data]
+				in
+				    Datos
+

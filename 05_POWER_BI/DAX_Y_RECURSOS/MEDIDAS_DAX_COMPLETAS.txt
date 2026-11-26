@@ -1,0 +1,499 @@
+﻿BEMBOS S.A.C. — CATÁLOGO CORPORATIVO DE MEDIDAS DAX — PARTE 1
+Fuente: BEMBOS_BI_DOCUMENTACION.docx y revisión del PBIX adjunto.
+Modelo: 8 dimensiones; único hecho HECHO_PEDIDO; grano = línea de producto por pedido.
+IMPORTANTE: Archivo de documentación e instalación, NO script DAX único: cada bloque de definición se pega como UNA medida en Power BI.
+Tabla destino: _Medidas. Todas las fórmulas son medidas, no columnas calculadas.
+MEDIDAS EXISTENTES: Ventas Netas, Total Pedidos, Ticket Promedio y % Con Promocion: EDITAR expresión de las medidas existentes, NO crear otras con esos nombres.
+Carpetas: Herramientas de medición > Carpeta para mostrar (Display folder).
+Separador DAX: coma (,). Si Power BI configura delimitador regional punto y coma, adaptar sintaxis.
+FORMATO: establecer la cadena indicada en Herramientas de medición > Formato personalizado.
+
+VALIDACIONES/CONDICIONES:
+1) COSTO es costo UNITARIO, no sumar directamente: multiplicar por CANTIDAD_VENDIDA.
+2) HECHO_PEDIDO[DESCUENTO_LINEA] = 0. No existen métricas de ahorro/descuento monetario en este catálogo.
+3) PROMOCION_PK NULL = sin promoción según el mapeo escrito. Si SSIS asignó una clave artificial en vez de BLANK, corregir la lógica tras verificar sus valores reales; no se inventa un ID centinela.
+4) Total Empleados Activos significa activos EN VENTAS (con tickets en el periodo). No existe estado laboral de actividad confirmado.
+5) META_VENTAS se agrega una vez por empleado, no por línea. Se desconoce si meta tiene periodo; su comparación con ventanas arbitrarias es ilustrativa hasta confirmar vigencia y frecuencia.
+6) COMISION_PCT requiere confirmar escala 0-1 o 0-100: no se presupone el porcentaje almacenado.
+7) Marcar DIM_TIEMPO como tabla de fechas usando [FECHA], fecha diaria única continua; relación activa 1:* a HECHO_PEDIDO[TIEMPO_PK].
+8) Asegurar relaciones unidireccionales de cada dimensión al hecho, incluidas TIPO_COMPROBANTE, TURNO y PROMOCION.
+9) DIM_TIEMPO contiene 2020-2027; fuera del periodo con datos, LY/MoM puede quedar en blanco y NO representa crecimiento cero.
+10) Un pedido con líneas de promoción y no promoción se considera promocionado al menos una vez; los ingresos promocionales se cuentan por línea.
+11) Excluir campos numéricos físicos del panel para evitar «Suma de ...»; reemplazar los valores visuales por medidas explícitas.
+
+
+=====================================================================================
+01 Básicos
+=====================================================================================
+
+MEDIDA: Ventas Netas  [EXISTENTE: EDITAR, NO DUPLICAR]
+CARPETA: 01 Básicos
+FORMATO: S/ #,##0.00
+DASHBOARD: Resumen Ejecutivo, Comercial, Marketing, Finanzas
+EXPLICACIÓN: Ingreso neto de las líneas cargadas, sin aplicar descuentos inexistentes.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas Netas =
+SUM ( HECHO_PEDIDO[INGRESO_NETO] )
+
+MEDIDA: Total Pedidos  [EXISTENTE: EDITAR, NO DUPLICAR]
+CARPETA: 01 Básicos
+FORMATO: #,##0
+DASHBOARD: Todos
+EXPLICACIÓN: Tickets únicos; evita duplicar pedidos multilínea.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Total Pedidos =
+DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] )
+
+MEDIDA: Ticket Promedio  [EXISTENTE: EDITAR, NO DUPLICAR]
+CARPETA: 01 Básicos
+FORMATO: S/ #,##0.00
+DASHBOARD: Resumen Ejecutivo, Comercial, Operaciones
+EXPLICACIÓN: Ingreso promedio por ticket, no por línea.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ticket Promedio =
+DIVIDE ( [Ventas Netas], [Total Pedidos] )
+
+MEDIDA: Total Unidades  [NUEVA]
+CARPETA: 01 Básicos
+FORMATO: #,##0
+DASHBOARD: Resumen Ejecutivo, Comercial, Marketing
+EXPLICACIÓN: Unidades físicas vendidas.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Total Unidades =
+SUM ( HECHO_PEDIDO[CANTIDAD_VENDIDA] )
+
+MEDIDA: Total Líneas de Pedido  [NUEVA]
+CARPETA: 01 Básicos
+FORMATO: #,##0
+DASHBOARD: Resumen Ejecutivo, Exploración
+EXPLICACIÓN: Cantidad de líneas de detalle, distinta de tickets.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Total Líneas de Pedido =
+COUNTROWS ( HECHO_PEDIDO )
+
+MEDIDA: Unidades por Pedido  [NUEVA]
+CARPETA: 01 Básicos
+FORMATO: #,##0.00
+DASHBOARD: Comercial, Marketing
+EXPLICACIÓN: Cantidad media de artículos por ticket.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Unidades por Pedido =
+DIVIDE ( [Total Unidades], [Total Pedidos] )
+
+MEDIDA: Ingreso Promedio por Unidad  [NUEVA]
+CARPETA: 01 Básicos
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Finanzas
+EXPLICACIÓN: Ingreso ponderado por unidad vendida.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ingreso Promedio por Unidad =
+DIVIDE ( [Ventas Netas], [Total Unidades] )
+
+=====================================================================================
+02 Comercial
+=====================================================================================
+
+MEDIDA: Ventas por Local  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Resumen Ejecutivo
+EXPLICACIÓN: Ingresos del local filtrado; usar DIM_LOCAL[NOMBRE] como categoría.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Local =
+[Ventas Netas]
+
+MEDIDA: Participación % por Local  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: 0.0%
+DASHBOARD: Comercial
+EXPLICACIÓN: Participación sobre la cadena respetando filtros ajenos a local.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Participación % por Local =
+DIVIDE ( [Ventas Netas], CALCULATE ( [Ventas Netas], REMOVEFILTERS ( DIM_LOCAL ) ) )
+
+MEDIDA: Pedidos por Local  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: #,##0
+DASHBOARD: Comercial
+EXPLICACIÓN: Tickets del local seleccionado.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos por Local =
+[Total Pedidos]
+
+MEDIDA: Ticket Promedio por Local  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial
+EXPLICACIÓN: Ticket del local en contexto.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ticket Promedio por Local =
+[Ticket Promedio]
+
+MEDIDA: Ventas por Producto  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Marketing
+EXPLICACIÓN: Ingreso por producto/categoría desde DIM_PRODUCTO.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Producto =
+[Ventas Netas]
+
+MEDIDA: Unidades por Producto  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: #,##0
+DASHBOARD: Comercial, Marketing
+EXPLICACIÓN: Rotación por producto; ordenar descendente para top 10.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Unidades por Producto =
+[Total Unidades]
+
+MEDIDA: Ventas por Turno  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Operaciones
+EXPLICACIÓN: Ventas segmentadas por DIM_TURNO[TURNO].
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Turno =
+[Ventas Netas]
+
+MEDIDA: Ticket Promedio por Turno  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Operaciones
+EXPLICACIÓN: Ventas / tickets distintos en cada turno.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ticket Promedio por Turno =
+[Ticket Promedio]
+
+MEDIDA: Ventas por Empleado  [NUEVA]
+CARPETA: 02 Comercial
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Operaciones
+EXPLICACIÓN: Ingreso atribuido a empleado en el hecho.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Empleado =
+[Ventas Netas]
+
+=====================================================================================
+03 Clientes y Marketing
+=====================================================================================
+
+MEDIDA: Clientes Únicos  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: #,##0
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Clientes con ventas registradas en el periodo; supone claves válidas.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Clientes Únicos =
+DISTINCTCOUNT ( HECHO_PEDIDO[CLIENTE_PK] )
+
+MEDIDA: Pedidos con Promoción  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: #,##0
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Pedidos distintos con al menos una línea que tiene promoción no nula. Verificar tratamiento de promoción desconocida en ETL.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos con Promoción =
+CALCULATE ( DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] ), KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )
+
+MEDIDA: % Con Promocion  [EXISTENTE: EDITAR, NO DUPLICAR]
+CARPETA: 03 Clientes y Marketing
+FORMATO: 0.0%
+DASHBOARD: Resumen Ejecutivo, Marketing y Clientes
+EXPLICACIÓN: Medida EXISTENTE: mantener este nombre literal y actualizar definición, sin duplicarla.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+% Con Promocion =
+DIVIDE ( [Pedidos con Promoción], [Total Pedidos] )
+
+MEDIDA: Pedidos sin Promoción  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: #,##0
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Pedidos sin ninguna línea asociada a promoción.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos sin Promoción =
+[Total Pedidos] - [Pedidos con Promoción]
+
+MEDIDA: Frecuencia de Compra / Tickets por Cliente  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: #,##0.00
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Número promedio de pedidos por cliente con ventas.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Frecuencia de Compra / Tickets por Cliente =
+DIVIDE ( [Total Pedidos], [Clientes Únicos] )
+
+MEDIDA: Ventas por Cliente  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: S/ #,##0.00
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Usar DIM_CLIENTE[NOMBRE] como eje, no agregar columnas implícitamente.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Cliente =
+[Ventas Netas]
+
+MEDIDA: Ventas con Promoción  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: S/ #,##0.00
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Ingresos de líneas asociadas a promoción; no representa descuento monetario.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas con Promoción =
+CALCULATE ( [Ventas Netas], KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )
+
+MEDIDA: Participación Ventas con Promoción %  [NUEVA]
+CARPETA: 03 Clientes y Marketing
+FORMATO: 0.0%
+DASHBOARD: Marketing y Clientes
+EXPLICACIÓN: Proporción de ingresos de líneas promocionadas.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Participación Ventas con Promoción % =
+DIVIDE ( [Ventas con Promoción], [Ventas Netas] )
+
+=====================================================================================
+04 Operaciones
+=====================================================================================
+
+MEDIDA: Total Empleados Activos  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: #,##0
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Definición operativa: empleados con al menos un pedido en el filtro; NO acredita estado contractual activo.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Total Empleados Activos =
+DISTINCTCOUNT ( HECHO_PEDIDO[EMPLEADO_PK] )
+
+MEDIDA: Meta de Ventas  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: S/ #,##0.00
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Suma metas individuales de empleados con pedidos. Meta estática: NO prorratear por fecha sin vigencia documentada.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Meta de Ventas =
+SUMX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[META_VENTAS] ) ) )
+
+MEDIDA: % Cumplimiento de Meta  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: 0.0%
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Ventas del contexto divididas por metas de empleados con venta.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+% Cumplimiento de Meta =
+DIVIDE ( [Ventas Netas], [Meta de Ventas] )
+
+MEDIDA: % Comisión Promedio  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: 0.0%
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Promedio simple de porcentajes de empleados con actividad; supone COMISION_PCT almacenada como fracción (ej. 0.05). Si es 5, corregir escala.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+% Comisión Promedio =
+AVERAGEX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[COMISION_PCT] ) ) )
+
+MEDIDA: Pedidos por Turno  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: #,##0
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Tickets distintos segmentados por turno.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos por Turno =
+[Total Pedidos]
+
+MEDIDA: Pedidos por Empleado  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: #,##0
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Tickets distintos atendidos por empleado.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos por Empleado =
+[Total Pedidos]
+
+MEDIDA: Pedidos por Empleado Activo  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: #,##0.00
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Productividad media de empleados con pedidos.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos por Empleado Activo =
+DIVIDE ( [Total Pedidos], [Total Empleados Activos] )
+
+MEDIDA: Participación % Pedidos por Turno  [NUEVA]
+CARPETA: 04 Operaciones
+FORMATO: 0.0%
+DASHBOARD: Operaciones y Personal
+EXPLICACIÓN: Cuota del turno respecto a todos los turnos del contexto.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Participación % Pedidos por Turno =
+DIVIDE ( [Total Pedidos], CALCULATE ( [Total Pedidos], REMOVEFILTERS ( DIM_TURNO ) ) )
+
+=====================================================================================
+05 Finanzas
+=====================================================================================
+
+MEDIDA: Costo Total  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes, Resumen Ejecutivo
+EXPLICACIÓN: Costo de ventas extendido por cantidad; COSTO es UNITARIO.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Costo Total =
+SUMX ( HECHO_PEDIDO, HECHO_PEDIDO[CANTIDAD_VENDIDA] * HECHO_PEDIDO[COSTO] )
+
+MEDIDA: Utilidad Total  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes, Resumen Ejecutivo
+EXPLICACIÓN: Utilidad materializada en ETL (ingreso menos costo extendido).
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Utilidad Total =
+SUM ( HECHO_PEDIDO[UTILIDAD] )
+
+MEDIDA: % Margen Bruto  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: 0.0%
+DASHBOARD: Finanzas y Comprobantes, Resumen Ejecutivo
+EXPLICACIÓN: Margen ponderado por importes agregados.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+% Margen Bruto =
+DIVIDE ( [Utilidad Total], [Ventas Netas] )
+
+MEDIDA: Costo Promedio por Pedido  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Costo extendido total entre tickets distintos.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Costo Promedio por Pedido =
+DIVIDE ( [Costo Total], [Total Pedidos] )
+
+MEDIDA: Utilidad Promedio por Pedido  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Utilidad bruta media por ticket.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Utilidad Promedio por Pedido =
+DIVIDE ( [Utilidad Total], [Total Pedidos] )
+
+MEDIDA: % Costo sobre Ventas  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: 0.0%
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Peso del costo de productos vendidos sobre ingreso.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+% Costo sobre Ventas =
+DIVIDE ( [Costo Total], [Ventas Netas] )
+
+MEDIDA: Pedidos por Tipo de Comprobante  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: #,##0
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Tickets distintos por DIM_TIPO_COMPROBANTE[NOMBRE]; sustituye conteo implícito del catálogo.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Pedidos por Tipo de Comprobante =
+[Total Pedidos]
+
+MEDIDA: Ventas por Tipo de Comprobante  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Ingresos desglosados por comprobante real del pedido, no por pagos.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas por Tipo de Comprobante =
+[Ventas Netas]
+
+MEDIDA: Diferencia Conciliación de Utilidad  [NUEVA]
+CARPETA: 05 Finanzas
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Control técnico: debe ser cero salvo redondeos o nulos de ETL.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Diferencia Conciliación de Utilidad =
+[Ventas Netas] - [Costo Total] - [Utilidad Total]
+
+=====================================================================================
+07 Inteligencia de Tiempo
+=====================================================================================
+
+MEDIDA: Ventas Año Anterior / LY  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Resumen Ejecutivo, Comercial, Finanzas
+EXPLICACIÓN: Ventas del mismo periodo de calendario del año anterior.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas Año Anterior / LY =
+CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )
+
+MEDIDA: Variación Absoluta YoY  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Resumen Ejecutivo, Comercial
+EXPLICACIÓN: Diferencia contra mismo periodo previo; sin historia devuelve BLANK.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Variación Absoluta YoY =
+IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), [Ventas Netas] - [Ventas Año Anterior / LY] )
+
+MEDIDA: Variación % YoY  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: 0.0%
+DASHBOARD: Resumen Ejecutivo, Comercial
+EXPLICACIÓN: Crecimiento interanual sin división por cero.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Variación % YoY =
+IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), DIVIDE ( [Variación Absoluta YoY], [Ventas Año Anterior / LY] ) )
+
+MEDIDA: Ventas Mes Anterior / LM  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Finanzas
+EXPLICACIÓN: Ventas del periodo desplazado un mes; requiere eje de fecha correcto.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas Mes Anterior / LM =
+CALCULATE ( [Ventas Netas], DATEADD ( DIM_TIEMPO[FECHA], -1, MONTH ) )
+
+MEDIDA: Variación Absoluta MoM  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Comercial, Finanzas
+EXPLICACIÓN: Diferencia respecto al mes anterior.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Variación Absoluta MoM =
+IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), [Ventas Netas] - [Ventas Mes Anterior / LM] )
+
+MEDIDA: Variación % MoM  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: 0.0%
+DASHBOARD: Comercial, Finanzas
+EXPLICACIÓN: Cambio mensual sin división por cero.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Variación % MoM =
+IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), DIVIDE ( [Variación Absoluta MoM], [Ventas Mes Anterior / LM] ) )
+
+MEDIDA: Ventas YTD  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Resumen Ejecutivo, Finanzas
+EXPLICACIÓN: Ventas acumuladas desde inicio de año calendario.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Ventas YTD =
+TOTALYTD ( [Ventas Netas], DIM_TIEMPO[FECHA] )
+
+MEDIDA: Utilidad Año Anterior  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: S/ #,##0.00
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Utilidad periodo equivalente del año anterior.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Utilidad Año Anterior =
+CALCULATE ( [Utilidad Total], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )
+
+MEDIDA: Variación % Utilidad YoY  [NUEVA]
+CARPETA: 07 Inteligencia de Tiempo
+FORMATO: 0.0%
+DASHBOARD: Finanzas y Comprobantes
+EXPLICACIÓN: Crecimiento interanual utilidad, protegido ante base cero.
+DAX (copiar como nueva medida o reemplazar la definición existente):
+Variación % Utilidad YoY =
+IF ( ISBLANK ( [Utilidad Año Anterior] ), BLANK (), DIVIDE ( [Utilidad Total] - [Utilidad Año Anterior], [Utilidad Año Anterior] ) )
+
+IMPLEMENTACIÓN: No se modificó el PBIX ni las medidas originales dentro de él. Este catálogo permite su actualización manual y posterior validación.

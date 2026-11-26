@@ -1,0 +1,43 @@
+table DIM_TURNO
+	lineageTag: d1d6b5c8-5c16-4e45-85da-ae93d9df6632
+
+	column TURNO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 56c65a26-61b2-4a12-937a-29727cda4ed7
+		summarizeBy: none
+		sourceColumn: TURNO_PK
+
+	column TURNO
+		dataType: string
+		lineageTag: 34b77757-46e8-474a-9ad9-b6be80048b4c
+		summarizeBy: none
+		sourceColumn: TURNO
+
+	column HORA_INICIO
+		dataType: int64
+		formatString: 0
+		lineageTag: b6bfada0-028f-4f8e-8f7f-f53f0c490ae1
+		summarizeBy: none
+		sourceColumn: HORA_INICIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORA_FIN
+		dataType: int64
+		formatString: 0
+		lineageTag: be8665bb-8e3f-49c6-8e12-1235918b65dc
+		summarizeBy: none
+		sourceColumn: HORA_FIN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_TURNOImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_TURNO"]}[Data]
+				in
+				    Datos
+

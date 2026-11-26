@@ -1,0 +1,98 @@
+table DIM_EMPLEADO
+	lineageTag: 1b31bf2a-04f7-4d8b-99cd-8a20a8b37a79
+
+	column EMPLEADO_PK
+		dataType: int64
+		isHidden
+		lineageTag: 07582ee1-c34e-4d17-bce3-42647f62e1d1
+		summarizeBy: none
+		sourceColumn: EMPLEADO_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 2fd09bd2-c07f-4666-bc42-b9148ec0baaf
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column CARGO
+		dataType: string
+		lineageTag: 1c48b6ca-71a3-44cd-b43b-8584ca8dee36
+		summarizeBy: none
+		sourceColumn: CARGO
+
+	column META_VENTAS
+		dataType: double
+		formatString: S/ #,##0.00
+		lineageTag: 5c31f5e7-f332-4b43-917a-4c362d4db639
+		summarizeBy: sum
+		sourceColumn: META_VENTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMISION_PCT
+		dataType: double
+		lineageTag: dcbf843b-a1aa-48a2-8606-9d47312b9602
+		summarizeBy: sum
+		sourceColumn: COMISION_PCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_EMPLEADO
+		dataType: int64
+		formatString: 0
+		lineageTag: 8614e72e-79fc-4958-a388-672ea35fbfa3
+		summarizeBy: sum
+		sourceColumn: ID_EMPLEADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PERSONA
+		dataType: int64
+		formatString: 0
+		lineageTag: ad8744aa-6a68-420a-b270-064cfcdacba4
+		summarizeBy: sum
+		sourceColumn: ID_PERSONA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TELEFONO
+		dataType: string
+		lineageTag: 982cbb94-e94b-467c-90a3-883e8b5099f6
+		summarizeBy: none
+		sourceColumn: TELEFONO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMAIL
+		dataType: string
+		lineageTag: 863cc60f-7de4-453f-bcbc-649799a69485
+		summarizeBy: none
+		sourceColumn: EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA_INGRESO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f39cb38-d82d-4066-8352-bef0deed8abf
+		summarizeBy: none
+		sourceColumn: FECHA_INGRESO
+
+		variation Variation
+			isDefault
+			relationship: 6885f22d-3af3-4442-9339-5592d0845772
+			defaultHierarchy: LocalDateTable_6c3def53-2015-45ac-bf05-ab3726698a17.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DIM_EMPLEADOImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_EMPLEADO"]}[Data]
+				in
+				    Datos
+

@@ -1,0 +1,264 @@
+table _Medidas
+	lineageTag: 2f95fc1b-812c-4c16-8acb-6fea4039e2b4
+
+	measure 'Ventas Netas' = SUM ( HECHO_PEDIDO[INGRESO_NETO] )
+		formatString: "S/ "#,##0
+		displayFolder: 01Basicos
+		lineageTag: a19a5484-a04e-40fe-b58e-849cbc0def7b
+
+	measure 'Total Pedidos' = DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] )
+		formatString: #,##0
+		displayFolder: 01Basicos
+		lineageTag: b2cd9f61-6ad0-4157-a18b-55ef4378d257
+
+	measure 'Ticket Promedio' = DIVIDE ( [Ventas Netas], [Total Pedidos] )
+		formatString: "S/ "#,##0.00
+		displayFolder: 01Basicos
+		lineageTag: 6a6bb067-fa4b-4145-a27d-9d80350e81ad
+
+	measure 'Total Unidades' = SUM ( HECHO_PEDIDO[CANTIDAD_VENDIDA] )
+		formatString: #,##0
+		displayFolder: 01Basicos
+		lineageTag: 24bfb943-b91e-4fee-97c9-e7aedd83975e
+
+	measure 'Total Líneas de Pedido' = COUNTROWS ( HECHO_PEDIDO )
+		formatString: #,##0
+		displayFolder: 01Basicos
+		lineageTag: 91e53b65-6b38-41f1-b462-43671480c653
+
+	measure 'Unidades por Pedido' = DIVIDE ( [Total Unidades], [Total Pedidos] )
+		formatString: #,##0.00
+		displayFolder: 01Basicos
+		lineageTag: c14028d3-ba68-4b6e-ac98-22c1fea799a0
+
+	measure 'Ingreso Promedio por Unidad' = DIVIDE ( [Ventas Netas], [Total Unidades] )
+		formatString: "S/ "#,##0.00
+		displayFolder: 01Basicos
+		lineageTag: bc7d010f-db1f-41f4-944f-80c188dfd7ce
+
+	measure 'Ventas por Local' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 02Comercial
+		lineageTag: dc59c477-f692-4fcf-975f-720678c91aad
+
+	measure 'Participación % por Local' = DIVIDE ( [Ventas Netas], CALCULATE ( [Ventas Netas], REMOVEFILTERS ( DIM_LOCAL ) ) )
+		formatString: 0.0%
+		displayFolder: 02Comercial
+		lineageTag: c967e5f2-0207-49bb-aa25-a755d486f900
+
+	measure 'Pedidos por Local' = [Total Pedidos]
+		formatString: #,##0
+		displayFolder: 02Comercial
+		lineageTag: b66d4366-54a0-4cc1-b74f-886572e3e822
+
+	measure 'Ticket Promedio por Local' = [Ticket Promedio]
+		formatString: "S/ "#,##0.00
+		displayFolder: 02Comercial
+		lineageTag: a45f7c7e-c16a-49ec-9891-e416ecb79fe1
+
+	measure 'Ventas por Producto' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 02Comercial
+		lineageTag: 0fd82a04-c67e-4706-8a84-ecfa9a073cda
+
+	measure 'Unidades por Producto' = [Total Unidades]
+		formatString: #,##0
+		displayFolder: 02Comercial
+		lineageTag: e8ae3cfb-c3c8-41de-a3bc-c654e69118b5
+
+	measure 'Ventas por Turno' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 02Comercial
+		lineageTag: 2ff991e1-775d-4b96-8635-6daf85669a09
+
+	measure 'Ticket Promedio por Turno' = [Ticket Promedio]
+		formatString: "S/ "#,##0.00
+		displayFolder: 02Comercial
+		lineageTag: c9ec9b99-0708-4c19-a654-422e62dcf9db
+
+	measure 'Ventas por Empleado' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 02Comercial
+		lineageTag: fecf4c45-38ea-4d2d-ac17-f26f33e2098a
+
+	measure 'Clientes Únicos' = DISTINCTCOUNT ( HECHO_PEDIDO[CLIENTE_PK] )
+		formatString: #,##0
+		displayFolder: 03ClientesYMarketing
+		lineageTag: ca05ea8f-112d-4c52-bdc5-39cc628fa661
+
+	measure 'Pedidos con Promoción' = CALCULATE ( DISTINCTCOUNT ( HECHO_PEDIDO[ID_PEDIDO] ), KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )
+		formatString: #,##0
+		displayFolder: 03ClientesYMarketing
+		lineageTag: 88c98afb-6cac-480f-a608-b3d47761cf03
+
+	measure '% Con Promocion' = DIVIDE ( [Pedidos con Promoción], [Total Pedidos] )
+		formatString: 0.0%
+		displayFolder: 03ClientesYMarketing
+		lineageTag: ccd81acf-b92c-44df-8a4c-90e67cf6ee06
+
+	measure 'Pedidos sin Promoción' = [Total Pedidos] - [Pedidos con Promoción]
+		formatString: #,##0
+		displayFolder: 03ClientesYMarketing
+		lineageTag: a5b995c1-326f-4f85-baae-adc1116af718
+
+	measure 'Frecuencia de Compra / Tickets por Cliente' = DIVIDE ( [Total Pedidos], [Clientes Únicos] )
+		formatString: #,##0.00
+		displayFolder: 03ClientesYMarketing
+		lineageTag: d756a610-573c-4cc4-b510-b1a2c4d7fe6e
+
+	measure 'Ventas por Cliente' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 03ClientesYMarketing
+		lineageTag: ab24d7a4-fb7c-4683-834f-ed8f52a6be31
+
+	measure 'Ventas con Promoción' = CALCULATE ( [Ventas Netas], KEEPFILTERS ( NOT ISBLANK ( HECHO_PEDIDO[PROMOCION_PK] ) ) )
+		formatString: "S/ "#,##0
+		displayFolder: 03ClientesYMarketing
+		lineageTag: 1b4708a5-5cbb-47a2-b4fe-dd9084127ada
+
+	measure 'Participación Ventas con Promoción %' = DIVIDE ( [Ventas con Promoción], [Ventas Netas] )
+		formatString: 0.0%
+		displayFolder: 03ClientesYMarketing
+		lineageTag: a5d19a54-f2a0-4b43-9d5b-cc104f3ef07a
+
+	measure 'Total Empleados Activos' = DISTINCTCOUNT ( HECHO_PEDIDO[EMPLEADO_PK] )
+		formatString: #,##0
+		displayFolder: 04Operaciones
+		lineageTag: 564eba2b-0466-4fe4-8c09-bd5abf0b51ec
+
+	measure 'Meta de Ventas' = SUMX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[META_VENTAS] ) ) )
+		formatString: "S/ "#,##0
+		displayFolder: 04Operaciones
+		lineageTag: 85627f50-223a-4c3c-b9f8-fa38ff84d2dd
+
+	measure '% Cumplimiento de Meta' = DIVIDE ( [Ventas Netas], [Meta de Ventas] )
+		formatString: 0.0%
+		displayFolder: 04Operaciones
+		lineageTag: 0e96fa08-d7a4-458b-8d4b-b4385e3d5161
+
+	measure '% Comisión Promedio' = AVERAGEX ( FILTER ( VALUES ( DIM_EMPLEADO[EMPLEADO_PK] ), CALCULATE ( [Total Pedidos] ) > 0 ), CALCULATE ( MAX ( DIM_EMPLEADO[COMISION_PCT] ) ) )
+		formatString: 0.0%
+		displayFolder: 04Operaciones
+		lineageTag: aec1830f-eee7-4cea-9b71-58f8dd15756e
+
+	measure 'Pedidos por Turno' = [Total Pedidos]
+		formatString: #,##0
+		displayFolder: 04Operaciones
+		lineageTag: f0c7db5f-e2a2-4a28-a07d-13f4c9c100be
+
+	measure 'Pedidos por Empleado' = [Total Pedidos]
+		formatString: #,##0
+		displayFolder: 04Operaciones
+		lineageTag: d311eba5-5ce8-4bb8-b77e-8cf5fb13f30b
+
+	measure 'Pedidos por Empleado Activo' = DIVIDE ( [Total Pedidos], [Total Empleados Activos] )
+		formatString: #,##0.00
+		displayFolder: 04Operaciones
+		lineageTag: 8224011c-7aa9-4de5-a024-fad3886fa98e
+
+	measure 'Participación % Pedidos por Turno' = DIVIDE ( [Total Pedidos], CALCULATE ( [Total Pedidos], REMOVEFILTERS ( DIM_TURNO ) ) )
+		formatString: 0.0%
+		displayFolder: 04Operaciones
+		lineageTag: 7f9f1724-4927-4d57-8ea0-2bc35b335805
+
+	measure 'Costo Total' = SUMX ( HECHO_PEDIDO, HECHO_PEDIDO[CANTIDAD_VENDIDA] * HECHO_PEDIDO[COSTO] )
+		formatString: "S/ "#,##0
+		displayFolder: 05Finanzas
+		lineageTag: d6bdbc75-5916-4545-bf31-def9502fda17
+
+	measure 'Utilidad Total' = SUM ( HECHO_PEDIDO[UTILIDAD] )
+		formatString: "S/ "#,##0
+		displayFolder: 05Finanzas
+		lineageTag: aaf18405-1ab2-481d-9bb3-dff327449fe6
+
+	measure '% Margen Bruto' = DIVIDE ( [Utilidad Total], [Ventas Netas] )
+		formatString: 0.0%
+		displayFolder: 05Finanzas
+		lineageTag: 75d769af-7a94-4b4f-922f-4f4aa5965bd2
+
+	measure 'Costo Promedio por Pedido' = DIVIDE ( [Costo Total], [Total Pedidos] )
+		formatString: "S/ "#,##0.00
+		displayFolder: 05Finanzas
+		lineageTag: 5e8a55e1-b876-43dc-9bf7-ee770c1e1e40
+
+	measure 'Utilidad Promedio por Pedido' = DIVIDE ( [Utilidad Total], [Total Pedidos] )
+		formatString: "S/ "#,##0.00
+		displayFolder: 05Finanzas
+		lineageTag: 78518eb7-bb23-4008-96dc-b9a4a8e8cd7a
+
+	measure '% Costo sobre Ventas' = DIVIDE ( [Costo Total], [Ventas Netas] )
+		formatString: 0.0%
+		displayFolder: 05Finanzas
+		lineageTag: 31ab602a-8eda-4dbb-8cce-6def225ed5b4
+
+	measure 'Pedidos por Tipo de Comprobante' = [Total Pedidos]
+		formatString: #,##0
+		displayFolder: 05Finanzas
+		lineageTag: c2ec889c-d4a7-42af-b06d-37765ec9b338
+
+	measure 'Ventas por Tipo de Comprobante' = [Ventas Netas]
+		formatString: "S/ "#,##0
+		displayFolder: 05Finanzas
+		lineageTag: 50f2b527-b953-44ba-96c7-6c91b2e71429
+
+	measure 'Diferencia Conciliación de Utilidad' = [Ventas Netas] - [Costo Total] - [Utilidad Total]
+		formatString: "S/ "#,##0
+		displayFolder: 05Finanzas
+		lineageTag: 9a2fa075-3846-44eb-96ed-35ed6386eeee
+
+	measure 'Ventas Año Anterior / LY' = CALCULATE ( [Ventas Netas], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: b8f7a2b7-87e6-43de-bf1e-854763e221bd
+
+	measure 'Variación Absoluta YoY' = IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), [Ventas Netas] - [Ventas Año Anterior / LY] )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 1709afa8-5a78-4a46-bc45-b88d1e5e4822
+
+	measure 'Variación % YoY' = IF ( ISBLANK ( [Ventas Año Anterior / LY] ), BLANK (), DIVIDE ( [Variación Absoluta YoY], [Ventas Año Anterior / LY] ) )
+		formatString: 0.0%
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 1363b689-be62-41c8-91d7-9f338a690f7e
+
+	measure 'Ventas Mes Anterior / LM' = CALCULATE ( [Ventas Netas], DATEADD ( DIM_TIEMPO[FECHA], -1, MONTH ) )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 3ff15702-7059-4ed7-90e4-68de2ee4a5d0
+
+	measure 'Variación Absoluta MoM' = IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), [Ventas Netas] - [Ventas Mes Anterior / LM] )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 7fc40800-3121-45ac-90da-aee98b02ff5b
+
+	measure 'Variación % MoM' = IF ( ISBLANK ( [Ventas Mes Anterior / LM] ), BLANK (), DIVIDE ( [Variación Absoluta MoM], [Ventas Mes Anterior / LM] ) )
+		formatString: 0.0%
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: c74487f4-94fd-4a7d-a89d-fbab66ca0627
+
+	measure 'Ventas YTD' = TOTALYTD ( [Ventas Netas], DIM_TIEMPO[FECHA] )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 0b98d297-0c36-41b0-ae9a-23fe9fa87b99
+
+	measure 'Utilidad Año Anterior' = CALCULATE ( [Utilidad Total], SAMEPERIODLASTYEAR ( DIM_TIEMPO[FECHA] ) )
+		formatString: "S/ "#,##0
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: 872760db-46e2-4c59-8b0d-2232db2d104d
+
+	measure 'Variación % Utilidad YoY' = IF ( ISBLANK ( [Utilidad Año Anterior] ), BLANK (), DIVIDE ( [Utilidad Total] - [Utilidad Año Anterior], [Utilidad Año Anterior] ) )
+		formatString: 0.0%
+		displayFolder: 07InteligenciaDeTiempo
+		lineageTag: ef97cbba-56b0-4634-af23-0d9b2b38ea38
+
+	column Auxiliar
+		dataType: int64
+		isHidden
+		lineageTag: 29365484-c2a6-44b3-872e-99a22f88c3a7
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition MedidasImport = m
+		mode: import
+		source = let Fuente = #table(type table [Auxiliar=Int64.Type], {{1}}) in Fuente
+

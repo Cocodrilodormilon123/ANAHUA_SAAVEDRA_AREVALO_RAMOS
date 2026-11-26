@@ -1,0 +1,38 @@
+{
+  "name": "TemaBembos.json",
+  "dataColors": [
+    "#003366",
+    "#FFC72C",
+    "#DA291C",
+    "#427AA1",
+    "#10B981",
+    "#F59E0B",
+    "#64748B",
+    "#DC2626"
+  ],
+  "background": "#F3F6FA",
+  "foreground": "#003366",
+  "tableAccent": "#DA291C",
+  "good": "#10B981",
+  "neutral": "#FFC72C",
+  "bad": "#DC2626",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#003366"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#003366",
+      "fontSize": 14
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#003366"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#003366"
+    }
+  }
+}

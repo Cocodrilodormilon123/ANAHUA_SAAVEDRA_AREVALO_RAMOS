@@ -1,0 +1,87 @@
+table DIM_LOCAL
+	lineageTag: 769317b2-ed48-4495-947c-5bf83d9f2b8b
+
+	column LOCAL_PK
+		dataType: int64
+		isHidden
+		lineageTag: 53a84837-9e25-4f55-849c-186ca2829b22
+		summarizeBy: none
+		sourceColumn: LOCAL_PK
+
+	column NOMBRE
+		dataType: string
+		lineageTag: 3c1162ab-5a10-489e-bb71-100fe27d6627
+		summarizeBy: none
+		sourceColumn: NOMBRE
+
+	column ZONA
+		dataType: string
+		lineageTag: c31d4c7b-1210-413c-b598-14adc482a11e
+		summarizeBy: none
+		sourceColumn: ZONA
+
+	column DISTRITO
+		dataType: string
+		lineageTag: 5f7c825e-d8e1-4890-a903-2a6f8c0f2289
+		summarizeBy: none
+		sourceColumn: DISTRITO
+
+	column ID_LOCAL
+		dataType: int64
+		formatString: 0
+		lineageTag: 21cf7bf5-2dcb-4288-92ce-945065031f80
+		summarizeBy: sum
+		sourceColumn: ID_LOCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO
+		dataType: string
+		lineageTag: fa6b0508-0ccb-42d6-a623-bf1b97770946
+		summarizeBy: none
+		sourceColumn: CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIRECCION
+		dataType: string
+		lineageTag: cb3b9e7d-df37-4975-993f-cf2f7240b218
+		summarizeBy: none
+		sourceColumn: DIRECCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAPACIDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 00144e27-9d73-4a92-aa27-da5129df3e99
+		summarizeBy: sum
+		sourceColumn: CAPACIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA_APERTURA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 669803b1-4eb0-4a70-87c4-3815eefe4b5d
+		summarizeBy: none
+		sourceColumn: FECHA_APERTURA
+
+		variation Variation
+			isDefault
+			relationship: 6d5783ab-af03-48f2-9e4c-fd64c1f202fc
+			defaultHierarchy: LocalDateTable_ae833a19-61be-44db-9bc8-aa79add641ee.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DIM_LOCALImport = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("DESKTOP-C04TDN5\SQLEXPRESS01", "BEMBOS_DMART"),
+				    Datos = Origen{[Schema="dbo",Item="DIM_LOCAL"]}[Data]
+				in
+				    Datos
+
